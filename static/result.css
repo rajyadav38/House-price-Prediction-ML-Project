@@ -1,0 +1,142 @@
+/* result.css */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap");
+:root {
+  --accent: #00b4d8;
+  --accent-2: #0077b6;
+  --bg: linear-gradient(180deg, #081229 0%, #022c3d 100%);
+  --card-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.02)
+  );
+  --glass: rgba(255, 255, 255, 0.04);
+  --radius: 16px;
+}
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto,
+    "Helvetica Neue", Arial;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: #eaf6ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+.result-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 34px;
+  text-align: center;
+  box-shadow: 0 18px 60px rgba(2, 6, 23, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.035);
+  transform: translateY(-6px);
+  animation: cardIn 0.6s cubic-bezier(0.22, 0.9, 0.26, 1);
+}
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.check-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.checkmark {
+  width: 96px;
+  height: 96px;
+  display: block;
+}
+.check-circle {
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 1;
+  fill: rgba(0, 0, 0, 0);
+}
+.check-tick {
+  stroke: #9ff7ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: tick 0.7s ease forwards 0.2s;
+}
+@keyframes tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+h1 {
+  margin: 6px 0 4px;
+  font-size: 22px;
+}
+.subtitle {
+  color: rgba(234, 246, 255, 0.78);
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.price-box {
+  margin: 18px 0 6px;
+}
+.price {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 32px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 10px;
+}
+
+.actions {
+  margin-top: 18px;
+}
+.actions .btn {
+  background: transparent;
+  border-radius: 10px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #eaf6ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+.actions .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 180, 216, 0.08);
+}
+
+.result-footer {
+  text-align: center;
+  margin-top: 20px;
+  color: rgba(234, 246, 255, 0.6);
+  font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 560px) {
+  .result-card {
+    padding: 22px;
+  }
+  .price {
+    font-size: 26px;
+  }
+}
